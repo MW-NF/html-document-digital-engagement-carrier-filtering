@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuraFlash Guide to SMS Deliverability</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #F8F7F4;
+            color: #3a3557;
+        }
+        .nf-title {
+            font-size: 30px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.5;
+            color: #3a3557;
+        }
+        .nf-subtitle {
+            font-family: 'Lexend', sans-serif;
+            font-size: 18px;
+            font-weight: 300;
+            font-style: italic;
+            text-align: center;
+            line-height: 1.5;
+            color: #3a3557;
+        }
+        .nf-h1 {
+            font-size: 20px;
+            font-weight: 600;
+            text-align: left;
+            line-height: 1.5;
+            color: #3a3557;
+        }
+        .nf-h2 {
+            font-size: 16px;
+            font-weight: 600;
+            text-align: left;
+            line-height: 1.5;
+            color: #3a3557;
+        }
+        .nf-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .nf-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .nf-button {
+            background-color: #5D5FEF;
+            color: white;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+        .nf-button:hover {
+            background-color: #4a4cc7;
+        }
+        .health-meter-dial {
+            width: 250px;
+            height: 125px;
+            border-radius: 250px 250px 0 0;
+            border: 20px solid #E5E7EB;
+            border-bottom: 0;
+            position: relative;
+        }
+        .health-meter-needle {
+            width: 4px;
+            height: 105px;
+            background-color: #3a3557;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform-origin: bottom center;
+            transition: transform 0.5s ease-in-out;
+        }
+        .action-button.selected-good {
+            background-color: #D1FAE5;
+            border-left: 4px solid #10B981;
+        }
+        .action-button.selected-bad {
+            background-color: #FEE2E2;
+            border-left: 4px solid #EF4444;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="nf-title">Don't Get Blocked</h1>
+            <p class="nf-subtitle mt-2 max-w-2xl mx-auto">The NeuraFlash Guide to Understanding SMS Carrier Filtering and Keeping Your Number Healthy</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Why Filtering Exists -->
+        <section class="max-w-3xl mx-auto text-center mb-20">
+            <h2 class="nf-h1 text-center mb-4">Why Your Messages Get Filtered</h2>
+            <p class="text-lg font-light">In the US and Canada, mobile carriers (like Verizon, AT&T, and T-Mobile) act as gatekeepers to protect their users from spam and unwanted messages. They use sophisticated algorithms to analyze your sending patterns. If your traffic looks like a one-way, automated blast, your messages will be heavily filtered or blocked entirely. The key is to demonstrate that you are a legitimate business sending valuable, conversational messages.</p>
+        </section>
+
+        <!-- Number Types Comparison -->
+        <section class="mb-20">
+            <h2 class="nf-h1 text-center mb-10">Choosing the Right Tool: A Guide to Number Types</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 10DLC Card -->
+                <div class="nf-card p-6 border-t-4" style="border-color: #5D5FEF;">
+                    <h3 class="nf-h2 mb-2">10-Digit Long Code (10DLC)</h3>
+                    <p class="font-light text-sm mb-4">These are standard local phone numbers (DIDs) enabled for high-volume business messaging. They are the new standard for most application-to-person (A2P) use cases.</p>
+                    <ul class="text-sm space-y-2">
+                        <li><strong class="font-semibold">Best For:</strong> Appointment reminders, shipping notifications, conversational support.</li>
+                        <li><strong class="font-semibold">Throughput:</strong> Medium (Varies by registration).</li>
+                        <li><strong class="font-semibold">Requirement:</strong> Mandatory registration with The Campaign Registry (TCR) is required.</li>
+                    </ul>
+                </div>
+                <!-- Toll-Free Card -->
+                <div class="nf-card p-6 border-t-4" style="border-color: #F7B84B;">
+                    <h3 class="nf-h2 mb-2">Toll-Free Numbers</h3>
+                    <p class="font-light text-sm mb-4">Traditional 800-numbers that can be enabled for both voice and messaging. They have high throughput but are often associated with one-way notifications.</p>
+                    <ul class="text-sm space-y-2">
+                        <li><strong class="font-semibold">Best For:</strong> High-volume notifications, marketing alerts, customer support.</li>
+                        <li><strong class="font-semibold">Throughput:</strong> High.</li>
+                        <li><strong class="font-semibold">Requirement:</strong> Must complete a Toll-Free Verification process to avoid filtering.</li>
+                    </ul>
+                </div>
+                <!-- Short Code Card -->
+                <div class="nf-card p-6 border-t-4" style="border-color: #4DC0B5;">
+                    <h3 class="nf-h2 mb-2">Short Code</h3>
+                    <p class="font-light text-sm mb-4">Easy-to-remember 5-6 digit numbers designed for mass messaging. They offer the highest deliverability but come with significant cost and a lengthy approval process.</p>
+                    <ul class="text-sm space-y-2">
+                        <li><strong class="font-semibold">Best For:</strong> Mass marketing campaigns, high-urgency alerts (e.g., 2FA codes).</li>
+                        <li><strong class="font-semibold">Throughput:</strong> Very High (100+ messages/sec).</li>
+                        <li><strong class="font-semibold">Requirement:</strong> Expensive and requires a 8-12 week carrier approval process.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Health Meter -->
+        <section class="mb-20">
+            <h2 class="nf-h1 text-center mb-4">Interactive Health Meter</h2>
+            <p class="text-lg font-light text-center max-w-3xl mx-auto mb-10">Your sending habits directly impact your number's reputation with carriers. Toggle the practices below to see how your deliverability score changes in real-time.</p>
+            
+            <div class="nf-card p-8">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <!-- The Meter -->
+                    <div class="flex-shrink-0 text-center">
+                        <div class="health-meter-dial mx-auto">
+                            <div id="needle" class="health-meter-needle" style="transform: rotate(0deg);"></div>
+                        </div>
+                        <div class="mt-2 text-2xl font-bold" id="health-status" style="color: #F7B84B;">Neutral</div>
+                        <p class="text-sm font-light">Health Score: <span id="health-score">0</span></p>
+                        <button id="reset-meter" class="mt-2 text-sm text-gray-500 hover:text-black">Reset Meter</button>
+                    </div>
+                    
+                    <!-- Actions -->
+                    <div class="flex-grow w-full">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h3 class="nf-h2 mb-2 text-green-600">✓ Best Practices (Do This!)</h3>
+                                <div id="good-actions" class="space-y-2">
+                                    <button data-id="g0" data-row="0" class="action-button w-full text-left bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition">Register your 10DLC Campaign</button>
+                                    <button data-id="g1" data-row="1" class="action-button w-full text-left bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition">Prompt users to reply (e.g., "Reply YES")</button>
+                                    <button data-id="g2" data-row="2" class="action-button w-full text-left bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition">Include clear opt-out language</button>
+                                    <button data-id="g3" data-row="3" class="action-button w-full text-left bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition">Use a branded URL shortener</button>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="nf-h2 mb-2 text-red-600">✗ Common Mistakes (Avoid This!)</h3>
+                                <div id="bad-actions" class="space-y-2">
+                                    <button data-id="b0" data-row="0" class="action-button w-full text-left bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition">Send messages in a large, fast burst</button>
+                                    <button data-id="b1" data-row="1" class="action-button w-full text-left bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition">Use public URL shorteners (like bit.ly)</button>
+                                    <button data-id="b2" data-row="2" class="action-button w-full text-left bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition">Send from an unregistered number</button>
+                                    <button data-id="b3" data-row="3" class="action-button w-full text-left bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition">Ignore STOP requests</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Pillars -->
+        <section>
+            <h2 class="nf-h1 text-center mb-10">The Four Pillars of SMS Success</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto text-center">
+                <div class="nf-card p-6">
+                    <p class="text-4xl mb-4">1</p>
+                    <h3 class="nf-h2 text-center mb-2">Register Everything</h3>
+                    <p class="font-light text-sm">Register your brand, campaigns, and use cases with The Campaign Registry (for 10DLC) or through the Toll-Free verification process. Unregistered traffic is heavily filtered.</p>
+                </div>
+                <div class="nf-card p-6">
+                    <p class="text-4xl mb-4">2</p>
+                    <h3 class="nf-h2 text-center mb-2">Be Conversational</h3>
+                    <p class="font-light text-sm">Encourage replies whenever possible. A simple "Reply YES to confirm" transforms a one-way notification into a two-way conversation, which carriers prefer.</p>
+                </div>
+                <div class="nf-card p-6">
+                    <p class="text-4xl mb-4">3</p>
+                    <h3 class="nf-h2 text-center mb-2">Send Responsibly</h3>
+                    <p class="font-light text-sm">Don't blast messages. Implement rate limiting (throttling) in your batch jobs to send 1-3 messages per second. Always include clear opt-out instructions like "Reply STOP to unsubscribe."</p>
+                </div>
+                <div class="nf-card p-6">
+                    <p class="text-4xl mb-4">4</p>
+                    <h3 class="nf-h2 text-center mb-2">Manage Your Links</h3>
+                    <p class="font-light text-sm">Avoid public URL shorteners. Use fully qualified domains or a branded link shortener. This builds trust with both customers and carrier filtering algorithms.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20" style="background-color: #3a3557;">
+        <div class="container mx-auto px-6 py-10 text-center text-white">
+            <p class="font-semibold">NeuraFlash</p>
+            <p class="text-sm font-light opacity-80 mt-2">Your partner in navigating the complexities of digital engagement.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const needle = document.getElementById('needle');
+            const healthScoreEl = document.getElementById('health-score');
+            const healthStatusEl = document.getElementById('health-status');
+            const goodActionsContainer = document.getElementById('good-actions');
+            const badActionsContainer = document.getElementById('bad-actions');
+            const resetButton = document.getElementById('reset-meter');
+
+            let actionState = {
+                g0: false, g1: false, g2: false, g3: false,
+                b0: false, b1: false, b2: false, b3: false
+            };
+
+            function calculateAndRender() {
+                let score = 0;
+                
+                // Calculate score based on state
+                if (actionState.g0) score += 25;
+                if (actionState.g1) score += 25;
+                if (actionState.g2) score += 25;
+                if (actionState.g3) score += 25;
+
+                if (actionState.b0) score -= 25;
+                if (actionState.b1) score -= 25;
+                if (actionState.b2) score -= 25;
+                if (actionState.b3) score -= 25;
+                
+                // Map score (-100 to 100) to rotation (-90 to 90 degrees)
+                const rotation = score * 0.9;
+                needle.style.transform = `rotate(${rotation}deg)`;
+                
+                healthScoreEl.textContent = score;
+
+                if (score >= 75) {
+                    healthStatusEl.textContent = 'Best';
+                    healthStatusEl.style.color = '#4DC0B5'; // Green
+                } else if (score > 0) {
+                    healthStatusEl.textContent = 'Good';
+                    healthStatusEl.style.color = '#F7B84B'; // Yellow
+                } else if (score === 0) {
+                    healthStatusEl.textContent = 'Neutral';
+                    healthStatusEl.style.color = '#6B7280'; // Gray
+                } else {
+                    healthStatusEl.textContent = 'Poor';
+                    healthStatusEl.style.color = '#EF5350'; // Red
+                }
+
+                // Update button styles
+                for (const id in actionState) {
+                    const button = document.querySelector(`[data-id="${id}"]`);
+                    if (actionState[id]) {
+                        if (id.startsWith('g')) {
+                            button.classList.add('selected-good');
+                        } else {
+                            button.classList.add('selected-bad');
+                        }
+                    } else {
+                        button.classList.remove('selected-good', 'selected-bad');
+                    }
+                }
+            }
+
+            function handleActionClick(event) {
+                const button = event.target.closest('.action-button');
+                if (!button) return;
+
+                const id = button.dataset.id;
+                const row = button.dataset.row;
+                const isGoodAction = id.startsWith('g');
+                
+                // Determine the opposite action's ID
+                const oppositeId = isGoodAction ? `b${row}` : `g${row}`;
+
+                // If the opposite action is selected, deselect it
+                if (actionState[oppositeId]) {
+                    actionState[oppositeId] = false;
+                }
+
+                // Toggle the state of the clicked button
+                actionState[id] = !actionState[id];
+                
+                calculateAndRender();
+            }
+            
+            goodActionsContainer.addEventListener('click', handleActionClick);
+            badActionsContainer.addEventListener('click', handleActionClick);
+
+            resetButton.addEventListener('click', () => {
+                for (const key in actionState) {
+                    actionState[key] = false;
+                }
+                calculateAndRender();
+            });
+
+            // Initial render
+            calculateAndRender();
+        });
+    </script>
+</body>
+</html>
